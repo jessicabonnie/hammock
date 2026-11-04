@@ -12,10 +12,11 @@ archived Mode D `--sequence-hll-hash rehash-selector64` outputs behind Figs 5-9.
   `sitecustomize.py` was copied in to drop the env's editable-hammock finder.
 - Runtime: `claude-ref-comparison` env python 3.10.20, `LD_PRELOAD` env libstdc++,
   `PYTHONPATH` = isolated site-packages (mirrors `maurano_dhs_rehash_validation/workflow/hammock_runtime.sh`).
-- digest: single unversioned extension
+- digest: single extension
   `claude-ref-comparison/lib/python3.10/site-packages/digest.cpython-310-x86_64-linux-gnu.so`
   (mtime 2025-05-28, sha256 db922f2b16dde072220f5829d6c10060998b791285d0745995907af334596426,
-  built with Spack GCC 9.3.0). No dist-info/version metadata exists. The archived runs
+  built with conda-forge GCC 13.3.0). It has no dist-info, but `conda-meta` records it as
+  Bioconda digest 0.3.0 (build py310h184ae93_0) with the same sha256. The archived runs
   (Aug 2026) used the same env and the same path (the archived runtime site-packages contain
   only hammock), and the file predates them, so old and new use the same digest binary.
   xxhash 3.5.0, numpy 2.2.6 in both.
