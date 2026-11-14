@@ -119,8 +119,8 @@ theme_paper <- function(base_size = 12) {
         lineheight = 1.05, margin = margin(b = 6)
       ),
       plot.subtitle = element_blank(),
-      axis.title = element_text(size = 12, color = COL_TEXT),
-      axis.text = element_text(size = 12, color = COL_TEXT),
+      axis.title = element_text(size = 15, color = COL_TEXT),
+      axis.text = element_text(size = 15, color = COL_TEXT),
       axis.line = element_line(color = "#6B747D", linewidth = 0.35),
       axis.ticks = element_line(color = "#6B747D", linewidth = 0.35),
       panel.grid.major.y = element_line(color = COL_GRID, linewidth = 0.35),
@@ -310,8 +310,8 @@ panel_a <- ggplot(
   ) +
   theme_paper() +
   theme(
-    axis.text.x.top = element_text(size = 12, color = COL_TEXT),
-    axis.title.x.top = element_text(size = 12, color = COL_TEXT),
+    axis.text.x.top = element_text(size = 15, color = COL_TEXT),
+    axis.title.x.top = element_text(size = 15, color = COL_TEXT),
     legend.position = "bottom",
     legend.justification = "center",
     legend.box.just = "center",
@@ -450,7 +450,7 @@ panel_b <- ggplot(bars, aes(x = condition, y = wall, fill = tool)) +
   theme_paper() +
   theme(
     axis.text.x = element_text(
-      size = if (expanded_panel_b) 8.5 else if (compact_panel_b) 11.5 else 12,
+      size = if (expanded_panel_b) 8.5 else if (compact_panel_b) 11.5 else 15,
       lineheight = 0.95
     ),
     legend.position = "none",
@@ -459,7 +459,7 @@ panel_b <- ggplot(bars, aes(x = condition, y = wall, fill = tool)) +
   )
 
 figure <- panel_a + panel_b +
-  plot_layout(widths = if (expanded_panel_b) c(1.05, 1.15) else if (compact_panel_b) c(1.2, 1.1) else c(1.35, 1))
+  plot_layout(widths = if (expanded_panel_b) c(1.05, 1.15) else if (compact_panel_b) c(1.2, 1.1) else c(1.25, 1.1))
 
 CairoPNG(
   filename = out_png,
