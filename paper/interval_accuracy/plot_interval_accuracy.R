@@ -515,7 +515,7 @@ main_figure <- ggplot(
     x = "BEDTools exact base-pair Jaccard",
     y = "hammock Jaccard estimate"
   ) +
-  theme_paper(base_size = 11.5) +
+  theme_paper(base_size = 18) +
   theme(legend.position = "none")
 
 # ---------------------------------------------------------------------------
@@ -571,7 +571,15 @@ read_precision_frontier <- function(path) {
 }
 
 frontier <- read_precision_frontier(precision_frontier_csv)
-frontier_labels <- frontier %>% mutate(label = paste0("p=", precision))
+# Labels sit up-right of steep-section points; on the flat low-precision tail
+# labels alternate below (p=16, p=12) and above (p=14) their points so
+# neighbours do not collide.
+frontier_labels <- frontier %>%
+  mutate(
+    label = paste0("p=", precision),
+    lab_hjust = ifelse(precision <= 16, 0.5, -0.35),
+    lab_vjust = ifelse(precision == 14, -1.0, ifelse(precision <= 16, 1.9, -0.55))
+  )
 default_precision <- frontier %>% filter(precision == 18)
 
 x_low <- 0.9e-4
@@ -584,10 +592,8 @@ frontier_figure <- ggplot(frontier, aes(mae_ie, relative_wall)) +
     yintercept = 1, color = "#69747D", linewidth = 0.45,
     linetype = "dashed"
   ) +
-  geom_linerange(
-    aes(ymin = relative_wall_low, ymax = relative_wall_high),
-    color = COL_IE, linewidth = 0.5, alpha = 0.8
-  ) +
+  # Run-to-run hammock spread is <=1.2% of the median at every precision and
+  # would be hidden by the markers; the caption states it instead of drawing it.
   geom_path(color = COL_IE, linewidth = 0.6, alpha = 0.8) +
   geom_point(color = COL_IE, size = 2.2) +
   geom_point(
@@ -595,8 +601,9 @@ frontier_figure <- ggplot(frontier, aes(mae_ie, relative_wall)) +
     color = "#D81B60", fill = NA
   ) +
   geom_text(
-    data = frontier_labels, aes(label = label), size = 3.2,
-    hjust = -0.35, vjust = -0.55, color = COL_TEXT
+    data = frontier_labels,
+    aes(label = label, hjust = lab_hjust, vjust = lab_vjust), size = 5,
+    color = COL_TEXT
   ) +
   scale_x_log10(
     breaks = c(1e-4, 1e-3, 1e-2),
@@ -611,20 +618,20 @@ frontier_figure <- ggplot(frontier, aes(mae_ie, relative_wall)) +
       "Mean absolute error of " * italic(J)[IE] *
         " vs exact BEDTools"
     ),
-    y = "Relative wall time: hammock / BEDTools"
+    y = "Relative wall time\n(hammock / BEDTools)"
   ) +
   coord_cartesian(
     xlim = c(x_low, x_high), ylim = c(y_low, y_high), expand = FALSE
   ) +
-  theme_paper(base_size = 11.5) +
-  theme(legend.position = "none")
+  theme_paper(base_size = 18) +
+  theme(legend.position = "none", plot.margin = margin(10, 30, 10, 34))
 
 combined_figure <- main_figure + frontier_figure +
   plot_layout(widths = c(1, 1.12)) +
   plot_annotation(
     tag_levels = "A",
     theme = theme(
-      plot.tag = element_text(face = "bold", size = 15, color = COL_TEXT)
+      plot.tag = element_text(face = "bold", size = 22, color = COL_TEXT)
     )
   )
 
