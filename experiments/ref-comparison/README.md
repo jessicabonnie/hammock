@@ -55,7 +55,8 @@ ref-comparison/
 │   ├── config.yaml            ← samples, refs, sketch parameters
 │   ├── exp_a_metadata.tsv     ← sample × ref metadata for plotting
 │   ├── confirmed_accessions.tsv
-│   └── nfcore_samplesheet_human.csv
+│   ├── nfcore_samplesheet_human.csv     ← sheet passed to nf-core; also lists biosamples from the retired Exp B
+│   └── nfcore_samplesheet_crossref.csv  ← the 44 FASTQs analysed in the paper: 3 H3K27ac samples + matched inputs
 ├── scripts/
 │   ├── fetch_accessions.py       ← resolve GEO/SRA accession numbers
 │   ├── run_nfcore.sh             ← launches nf-core/chipseq per reference
