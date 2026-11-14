@@ -816,7 +816,7 @@ canonical single letters used everywhere internally (and in the CSV `mode`
 column / output filename, which **keep the letter** for orig parity):
 
 - `interval` / `interval-points` → **B** (base-level points; the default for BED)
-- `interval-string` → **A** (exact interval strings)
+- `interval-token` → **A** (exact interval tokens)
 - `interval-hybrid` → **C** (both; `--subA`/`--subB`/`--expA`)
 - `sequence` → **D** (FASTA; the default for FASTA or any `--ref*` flag)
 

@@ -166,12 +166,12 @@ Hammock implements four representations that can be selected with `--mode`.
 
 | CLI mode                       | Input                                | Representation                                       |
 | ------------------------------ | ------------------------------------ | ---------------------------------------------------- |
-| `interval-string`              | BED                                  | Exact chromosome–start–end interval strings          |
+| `interval-token`               | BED                                  | Exact chromosome–start–end interval strings          |
 | `interval` / `interval-points` | BED                                  | Base-level genomic positions covered by intervals    |
-| `interval-hybrid`              | BED                                  | Combined interval-string and position representation |
+| `interval-hybrid`              | BED                                  | Combined interval-token and position representation |
 | `sequence`                     | FASTA or BED with a reference genome | Sliding-window minimizers derived from sequence      |
 
-This study evaluates the base-level `interval` representation for within-reference comparisons and the `sequence` representation for comparisons of interval-derived sequence. The interval-string and interval-hybrid representations remain available in the software but are not evaluated as primary methods here.
+This study evaluates the base-level `interval` representation for within-reference comparisons and the `sequence` representation for comparisons of interval-derived sequence. The interval-token and interval-hybrid representations remain available in the software but are not evaluated as primary methods here.
 
 For sequence comparisons beginning from BED files, hammock extracts the nucleotide sequence underlying each interval using the reference genome associated with that collection. `hammock fetch-ref` can be used to facilitate the download of references. Sequence extraction produces one FASTA file per BED file, which is then processed using the same sequence-mode workflow as directly supplied FASTA input.
 

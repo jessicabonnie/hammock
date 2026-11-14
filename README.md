@@ -94,7 +94,7 @@ The top-level choice is **interval** mode (compare BED interval sets) vs
 | `--mode` | Letter | Input | What it sketches |
 |----------|--------|-------|------------------|
 | **`interval`** / `interval-points` | **B** | BED | Base-level points — every position in every interval. Compare `jaccard_similarity_ie` against `bedtools jaccard`, not `reg_eq_similarity`. **Default for BED.** |
-| `interval-string` | A | BED | Intervals as exact `chr\tstart\tend` strings |
+| `interval-token` | A | BED | Intervals as exact `chr\tstart\tend` strings |
 | `interval-hybrid` | C | BED | Both, with subsampling (`--subA`, `--subB`, `--expA`) |
 | **`sequence`** | D | FASTA | Sliding-window minimizers. **Default for FASTA / `--ref`.** |
 
@@ -103,7 +103,7 @@ the names above are just the CLI/`--mode` spelling (letters still accepted).
 
 Modes are auto-detected: `.fa/.fasta/.fna/.ffn/.faa/.frn` (plus `.gz`) or any
 `--ref*` flag → **sequence** mode; otherwise → **interval** mode (B), except that
-`--subA`/`--expA` (interval-string knobs) select **interval-hybrid** (C).
+`--subA`/`--expA` (interval-token knobs) select **interval-hybrid** (C).
 
 Interval modes read **plain-text** BED only: the parser does not decompress
 `.gz` or decode binary BigBed. hammock detects the common compressed and
@@ -189,10 +189,10 @@ hammock fetch-ref hg38 --ref-cache-dir /shared/refs    # downloads + indexes onc
 hammock <queries.txt> <refs.txt> [--mode MODE] [options]
 
   --mode MODE               interval (default, BED) | sequence (FASTA/--ref);
-                            advanced: interval-string (A), interval-points (B),
+                            advanced: interval-token (A), interval-points (B),
                             interval-hybrid (C). Letters A/B/C/D also accepted.
   -p, --precision N         HyperLogLog precision (4..24, default 18)
-  --subA F                  interval-hybrid: subsampling rate for interval strings
+  --subA F                  interval-hybrid: subsampling rate for interval tokens
   --subB F                  interval-points/hybrid: subsampling rate for points
   --expA F                  interval-hybrid: power-of-10 exponent weighting interval
                             strings (e.g. 2 → each string counts ×100; default 0)
@@ -273,10 +273,10 @@ same `-o` don't overwrite each other
 # Interval mode (default) on two sets of BED files, 8 threads, full paths:
 hammock queries.txt refs.txt -p 18 --threads 8 --full-paths -o results
 
-# Interval-string flavor (exact interval boundaries) explicitly:
-hammock queries.txt refs.txt --mode interval-string -o results
+# Interval-token flavor (exact interval boundaries) explicitly:
+hammock queries.txt refs.txt --mode interval-token -o results
 
-# Interval-hybrid with 30% point subsampling and an interval-string multiplier:
+# Interval-hybrid with 30% point subsampling and an interval-token multiplier:
 hammock queries.txt refs.txt --mode interval-hybrid --subB 0.3 --expA 0.5 -o results
 
 # Sequence mode, k=10, window=30:

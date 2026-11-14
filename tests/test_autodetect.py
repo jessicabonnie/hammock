@@ -71,7 +71,7 @@ def test_autodetect_bed_picks_interval_points_b(tmp_path: Path) -> None:
 
 
 def test_autodetect_bed_with_subA_picks_hybrid_c(tmp_path: Path) -> None:
-    # --subA / --expA are interval-string knobs → interval-hybrid (C).
+    # --subA / --expA are interval-token knobs → interval-hybrid (C).
     lst = tmp_path / "files.txt"
     lst.write_text(str(DATA / "tiny_a.bed") + "\n")
     assert cli._autodetect_mode(_ns(list_path=lst, subA=0.5)) == "C"
@@ -107,7 +107,7 @@ def test_autodetect_missing_list_falls_back_to_interval_b(tmp_path: Path) -> Non
 @pytest.mark.parametrize("value,expected", [
     ("interval", "B"), ("interval-points", "B"), ("interval_points", "B"), ("B", "B"),
     ("sequence", "D"), ("D", "D"),
-    ("interval-string", "A"), ("A", "A"), ("a", "A"),
+    ("interval-token", "A"), ("interval_token", "A"), ("interval-string", "A"), ("A", "A"), ("a", "A"),
     ("interval-hybrid", "C"), ("C", "C"),
     ("Interval", "B"), ("SEQUENCE", "D"),  # case-insensitive
 ])

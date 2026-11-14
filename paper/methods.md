@@ -48,9 +48,9 @@ The scientific point to retain is that file-level sketches are constructed once 
 
 | CLI mode | Internal letter | Input | Representation |
 |---|---:|---|---|
-| `interval-string` | A | BED | Exact chromosome-start-end interval strings |
+| `interval-token` | A | BED | Exact chromosome-start-end interval strings |
 | `interval` / `interval-points` | B | BED | Base-level genomic positions covered by intervals |
-| `interval-hybrid` | C | BED | Combined interval-string and position representation |
+| `interval-hybrid` | C | BED | Combined interval-token and position representation |
 | `sequence` | D | FASTA or reference-backed BED | Sliding-window minimizers derived from sequence |
 
 Manuscript emphasis:

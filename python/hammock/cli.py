@@ -21,9 +21,10 @@ from hammock.runner import run
 # User-facing mode names → canonical single-letter code used everywhere
 # downstream (and in the CSV `mode` column / output filename, for orig parity).
 # Top-level choice is `interval` (=B) vs `sequence` (=D); A/B/C are the three
-# interval flavors (string / points / hybrid).
+# interval flavors (token / points / hybrid).
 _MODE_ALIASES = {
-    "a": "A", "interval-string": "A", "interval_string": "A",
+    "a": "A", "interval-token": "A", "interval_token": "A",
+    "interval-string": "A", "interval_string": "A",  # legacy name, still accepted
     "b": "B", "interval": "B", "interval-points": "B", "interval_points": "B",
     "c": "C", "interval-hybrid": "C", "interval_hybrid": "C",
     "d": "D", "sequence": "D",
@@ -38,7 +39,7 @@ def _normalize_mode(value: str) -> str:
     raise argparse.ArgumentTypeError(
         f"invalid mode '{value}'. Use 'interval' (=B, default for BED) or "
         f"'sequence' (=D, default for FASTA/--ref). Advanced interval flavors: "
-        f"interval-string (A), interval-points (B), interval-hybrid (C). "
+        f"interval-token (A), interval-points (B), interval-hybrid (C). "
         f"The letters A/B/C/D are also accepted.")
 
 
@@ -82,7 +83,7 @@ def parse_args(argv=None):
         LIST1 and LIST2 are text files listing one input path per line -- not inputs themselves.
 
         Supported inputs:
-        - Interval modes (interval / interval-string / interval-hybrid, i.e. A/B/C):
+        - Interval modes (interval / interval-token / interval-hybrid, i.e. A/B/C):
           plain-text BED, or any tab-delimited file whose first three columns are
           chrom, start, end. Nothing is decompressed or decoded first: a .gz or
           binary BigBed input is detected by magic bytes and rejected (exit 2)
@@ -137,7 +138,7 @@ def parse_args(argv=None):
                         'and is the default for BED input; "sequence" (= D) sketches '
                         'FASTA window minimizers, and is the default for FASTA input '
                         'or any --ref flag. Advanced interval flavors: '
-                        '"interval-string" (A) hashes each whole interval record, so '
+                        '"interval-token" (A) hashes each whole interval record, so '
                         'only bit-identical intervals match; "interval-hybrid" (C) '
                         'sketches interval records and base positions together and is '
                         'the only mode that reads --subA/--expA. Autodetect picks C '
@@ -411,8 +412,8 @@ def _autodetect_mode(args) -> str:
       * If the user passed --mode explicitly, honor it.
       * Otherwise, classify the first input file (extension, then content
         peek). FASTA → sequence mode (D), BED → interval mode (interval-points, B).
-      * If an interval-string knob is tweaked (--subA/--expA, which only affect
-        the interval-string side), prefer interval-hybrid mode (C). --subB alone
+      * If an interval-token knob is tweaked (--subA/--expA, which only affect
+        the interval-token side), prefer interval-hybrid mode (C). --subB alone
         stays in the default interval mode (B natively subsamples points).
       * If we couldn't classify, fall back to the default interval mode (B).
     """

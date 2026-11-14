@@ -38,9 +38,9 @@ def test_default_bed_mode_is_interval_points_b(tmp_path: Path) -> None:
     assert "jaccB" in csv.name                    # filename keeps the letter
 
 
-def test_mode_name_alias_interval_string_maps_to_a(tmp_path: Path) -> None:
+def test_mode_name_alias_interval_token_maps_to_a(tmp_path: Path) -> None:
     beds = _bed_list(tmp_path)
-    r = subprocess.run([OURS, str(beds), str(beds), "--mode", "interval-string",
+    r = subprocess.run([OURS, str(beds), str(beds), "--mode", "interval-token",
                         "-p", "12", "-o", str(tmp_path / "s")],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
